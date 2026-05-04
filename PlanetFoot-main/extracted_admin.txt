@@ -1,0 +1,226 @@
+
+
+
+5. Use cases — Administrateur
+UC-A1 — Consulter le dashboard
+Objectif
+Suivre la situation globale du complexe.
+Acteurs
+Administrateur
+Sous-use cases
+UC-A1.1 Voir les réservations du jour
+UC-A1.2 Voir les réservations de la semaine
+UC-A1.3 Voir les réservations du mois
+UC-A1.4 Voir les statistiques de fréquentation
+UC-A1.5 Voir les indicateurs de chiffre d'affaires
+UC-A1.6 Voir les alertes opérationnelles
+
+UC-A2 — Gérer les réservations
+Objectif
+Administrer l'ensemble des réservations.
+Acteurs
+Administrateur, Système, Système email
+Sous-use cases
+UC-A2.1 Consulter la liste des réservations
+UC-A2.2 Rechercher une réservation
+UC-A2.3 Filtrer les réservations
+UC-A2.4 Trier les réservations
+UC-A2.5 Consulter le détail d'une réservation
+UC-A2.6 Créer une réservation — champ 'canal' : sur place / téléphone / autre
+UC-A2.7 Modifier une réservation (future ou passée)
+UC-A2.8 Annuler une réservation
+UC-A2.9 Marquer comme confirmée
+UC-A2.10 Marquer comme consommée
+UC-A2.11 Marquer comme absence
+UC-A2.12 Créer une réservation gratuite
+Remarques
+UC-A2.6 fusionne les anciens UC-A2.6/7/8
+Admin peut modifier toute réservation y compris passées
+Si future modifiée → UC-E3 ; si passée → aucun email
+
+UC-A3 — Gérer le calendrier
+Objectif
+Vue visuelle de l'occupation du complexe.
+Acteurs
+Administrateur
+Sous-use cases
+UC-A3.1 Afficher le calendrier hebdomadaire
+UC-A3.2 Voir les créneaux libres
+UC-A3.3 Voir les créneaux réservés
+UC-A3.4 Voir les créneaux annulés
+UC-A3.5 Voir les créneaux d'abonnement
+UC-A3.6 Créer une réservation → point d'entrée vers UC-A2.6
+UC-A3.7 Modifier une réservation → point d'entrée vers UC-A2.7
+UC-A3.8 Bloquer un créneau
+UC-A3.9 Débloquer un créneau
+Remarques
+UC-A3 est une vue visuelle qui déclenche les actions de UC-A2 — pas de use cases indépendants
+
+UC-A4 — Gérer les clients
+Objectif
+Administrer les comptes clients et leur statut.
+Acteurs
+Administrateur, Système
+Sous-use cases
+UC-A4.1 Créer un compte client
+UC-A4.2 Consulter la fiche client
+UC-A4.3 Modifier les informations client
+UC-A4.4 Désactiver un compte client
+UC-A4.5 Réactiver un compte client
+UC-A4.6 Consulter l'historique des réservations d'un client
+UC-A4.7 Vérifier l'unicité email / téléphone (UC-S1)
+UC-A4.8 Identifier les clients blacklistés
+UC-A4.9 Retirer un client de la liste noire
+
+UC-A5 — Gérer les abonnements
+Objectif
+Contrôle complet sur les abonnements.
+Acteurs
+Administrateur, Système
+Sous-use cases
+UC-A5.1 Créer un abonnement
+UC-A5.2 Définir le type (hebdomadaire / mensuel / personnalisé)
+UC-A5.3 Définir le prix
+UC-A5.4 Définir le terrain associé (obligatoire)
+UC-A5.5 Définir le créneau associé
+UC-A5.6 Définir la date de début
+UC-A5.7 Définir la date de fin
+UC-A5.8 Définir le nombre limite de séances
+UC-A5.9 Modifier un abonnement
+UC-A5.10 Suspendre un abonnement
+UC-A5.11 Clôturer un abonnement
+UC-A5.12 Consulter la liste des abonnements
+UC-A5.13 Voir les abonnements proches de la fin
+UC-A5.14 Voir les abonnements ayant atteint leur limite
+UC-A5.15 Consulter les alertes de suivi (UC-S7)
+
+UC-A6 — Gérer les paiements
+Objectif
+Suivre les paiements sur place.
+Acteurs
+Administrateur
+Sous-use cases
+UC-A6.1 Consulter le statut de paiement
+UC-A6.2 Enregistrer un paiement sur place
+UC-A6.3 Marquer comme payée
+UC-A6.4 Marquer comme non payée
+UC-A6.5 Générer un reçu
+UC-A6.6 Consulter l'historique des paiements
+Remarques
+V1 : paiement sur place uniquement, en espèces — relation réservation/paiement 1-1
+
+UC-A7 — Gérer les terrains
+Objectif
+Administrer les terrains et leur configuration.
+Acteurs
+Administrateur
+Sous-use cases
+UC-A7.1 Ajouter un terrain
+UC-A7.2 Modifier un terrain
+UC-A7.3 Désactiver un terrain
+UC-A7.4 Consulter l'état d'un terrain
+UC-A7.5 Bloquer un terrain
+UC-A7.6 Débloquer un terrain
+UC-A7.7 Associer à une catégorie (6v6 / 7v7 / padel)
+UC-A7.8 Personnaliser le nom affiché
+UC-A7.9 Gérer les noms dans les récapitulatifs et reçus
+
+UC-A8 — Gérer les horaires
+Objectif
+Paramétrer la logique temporelle du complexe.
+Acteurs
+Administrateur, Système
+Sous-use cases
+UC-A8.1 Définir les horaires d'ouverture par jour
+UC-A8.2 Définir les horaires de fermeture
+UC-A8.3 Définir les plages horaires journalières (Plage 1 obligatoire, Plage 2 optionnelle)
+UC-A8.4 Valider que start_time < end_time et pas de chevauchement entre plages
+UC-A8.5 Ajouter une deuxième plage horaire dans la même journée
+UC-A8.6 Définir un blocage temporaire
+UC-A8.7 Les créneaux sont calculés à la volée par UC-S6
+Remarques
+Créneaux générés à la volée — pas de table time_slots persistée
+Validation obligatoire : start_time < end_time, pas de chevauchement entre Plage 1 et Plage 2
+
+UC-A9 — Gérer les tarifs
+Objectif
+Paramétrer la tarification standard.
+Acteurs
+Administrateur
+Sous-use cases
+UC-A9.1 Définir le tarif par catégorie
+UC-A9.2 Définir le tarif par créneau
+UC-A9.3 Modifier un tarif
+UC-A9.4 Consulter l'historique des modifications tarifaires
+Remarques
+Remises et gratuités gérées au niveau abonnement ou réservation, pas ici
+
+UC-A10 — Exporter les données
+Objectif
+Exporter les données de gestion.
+Acteurs
+Administrateur
+Sous-use cases
+UC-A10.1 Exporter les réservations
+UC-A10.2 Exporter les clients
+UC-A10.3 Exporter les paiements
+UC-A10.4 Exporter les abonnements
+UC-A10.5 Exporter les statistiques
+Remarques
+Format unique : Excel (.xlsx)
+
+UC-A11 — Personnaliser les emails
+Objectif
+Gérer les modèles d'emails automatiques.
+Acteurs
+Administrateur
+Sous-use cases
+UC-A11.1 Personnaliser l'email de confirmation
+UC-A11.2 Personnaliser l'email d'annulation
+UC-A11.3 Personnaliser l'email de modification
+UC-A11.4 Personnaliser l'email de rappel
+UC-A11.5 Personnaliser les emails marketing
+UC-A11.6 Personnaliser l'email de réinitialisation de mot de passe
+UC-A11.7 Prévisualiser un email
+UC-A11.8 Activer ou désactiver un modèle
+UC-A11.9 Gérer l'objet
+UC-A11.10 Gérer le corps
+Remarques
+L'admin gère les modèles uniquement — l'envoi est automatique
+
+UC-A12 — Se connecter / Se déconnecter
+Objectif
+Accéder à l'interface d'administration de manière sécurisée.
+Acteurs
+Administrateur, Système
+Sous-use cases
+UC-A12.1 Saisir les identifiants admin
+UC-A12.2 Vérifier les identifiants
+UC-A12.3 Ouvrir la session admin
+UC-A12.4 Afficher un message d'erreur si invalides
+UC-A12.5 Se déconnecter et invalider la session
+
+UC-A13 — Gérer les fermetures exceptionnelles
+Objectif
+Déclarer des jours de fermeture qui bloquent tous les créneaux.
+Acteurs
+Administrateur, Système
+Sous-use cases
+UC-A13.1 Déclarer une fermeture sur une date donnée
+UC-A13.2 Bloquer automatiquement tous les créneaux du jour (UC-S6)
+UC-A13.3 Empêcher toute réservation sur ce jour côté client
+UC-A13.4 Modifier ou annuler une fermeture déclarée
+UC-A13.5 Débloquer les créneaux si fermeture annulée
+Remarques
+Seul l'admin déclare une fermeture — le Système applique le blocage automatiquement
+
+UC-A14 — Suivre les absences des clients
+Objectif
+Surveiller le compteur d'absences avant que le seuil de blacklist soit atteint.
+Acteurs
+Administrateur
+Sous-use cases
+UC-A14.1 Consulter la liste des clients avec au moins une absence
+UC-A14.2 Voir le nombre total d'absences de chaque client
+UC-A14.3 Identifier les clients proches du seuil (2 absences sur 3)
+UC-A14.4 Consulter l'historique des absences d'un client

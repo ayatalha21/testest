@@ -1,0 +1,205 @@
+4. Use cases — Client
+UC-C1 — Découvrir le complexe
+Objectif
+Permettre au client de comprendre l'offre et les règles principales.
+Acteurs
+Client
+Sous-use cases
+UC-C1.1 Consulter la page d'accueil
+UC-C1.2 Voir les photos du complexe
+UC-C1.3 Consulter les catégories de sport disponibles
+UC-C1.4 Consulter les horaires d'ouverture
+UC-C1.5 Consulter les tarifs affichés
+UC-C1.6 Consulter les règles d'usage → point d'entrée vers UC-C13
+UC-C1.7 Consulter la règle des 3 absences → point d'entrée vers UC-C13
+
+UC-C2 — Rechercher des disponibilités
+Objectif
+Trouver un créneau libre sans connexion obligatoire.
+Acteurs
+Client, Système
+Sous-use cases
+UC-C2.1 Choisir une catégorie (6v6 / 7v7 / padel)
+UC-C2.2 Choisir une date
+UC-C2.3 Choisir une durée
+UC-C2.4 Afficher les créneaux disponibles (calculés à la volée)
+UC-C2.5 Consulter le détail d'un créneau
+Remarques
+Use case autonome — accessible sans connexion
+Le client ne voit pas les terrains disponibles
+Clic sur 'Réserver' : si connecté → UC-C6 avec créneau pré-sélectionné ; sinon → UC-C4/C3 puis retour automatique au créneau (session temporaire)
+
+UC-C3 — S'inscrire
+Objectif
+Créer un compte client.
+Acteurs
+Client, Système
+Sous-use cases
+UC-C3.1 Saisir le nom complet
+UC-C3.2 Saisir le numéro de téléphone
+UC-C3.3 Saisir l'email
+UC-C3.4 Saisir la date de naissance
+UC-C3.5 Saisir le genre
+UC-C3.6 Saisir le mot de passe
+UC-C3.7 Confirmer le mot de passe
+UC-C3.8 Vérifier l'unicité email (UC-S1)
+UC-C3.9 Vérifier l'unicité téléphone (UC-S1)
+UC-C3.10 Valider la création du compte
+UC-C3.11 Afficher un message d'erreur si email ou téléphone déjà existant
+
+UC-C4 — Se connecter
+Objectif
+Accéder à l'espace client.
+Acteurs
+Client, Système
+Sous-use cases
+UC-C4.1 Saisir l'identifiant (email ou téléphone)
+UC-C4.2 Saisir le mot de passe
+UC-C4.3 Vérifier les identifiants
+UC-C4.4 Ouvrir la session
+UC-C4.5 Afficher un message d'erreur si identifiants invalides
+
+UC-C5 — Réinitialiser le mot de passe
+Objectif
+Récupérer l'accès au compte.
+Acteurs
+Client, Système, Système email
+Sous-use cases
+UC-C5.1 Demander la réinitialisation
+UC-C5.2 Vérifier que le compte existe
+UC-C5.3 Déclencher UC-E7 (email avec lien sécurisé)
+UC-C5.4 Définir un nouveau mot de passe
+UC-C5.5 Confirmer le nouveau mot de passe
+Remarques
+Le lien de réinitialisation a une durée de validité limitée (ex. 30 min)
+
+UC-C6 — Réserver un terrain
+Objectif
+Permettre au client connecté d'effectuer une réservation ponctuelle.
+Acteurs
+Client, Système, Système email
+Sous-use cases
+UC-C6.1 Sélectionner une catégorie (6v6 / 7v7 / padel)
+UC-C6.2 Sélectionner la date
+UC-C6.3 Sélectionner la durée
+UC-C6.4 Sélectionner un créneau disponible
+UC-C6.5 S'authentifier si nécessaire (UC-C4 ou UC-C3)
+UC-C6.6 Vérifier l'absence de réservation ponctuelle future active (UC-S2)
+UC-C6.7 Vérifier que le client n'est pas blacklisté (UC-S2)
+UC-C6.8 Afficher un récapitulatif avant confirmation
+UC-C6.9 Cocher l'acceptation des conditions
+UC-C6.10 Lien 'en savoir plus' → UC-C13 (modale)
+UC-C6.11 Confirmer la réservation
+UC-C6.12 Affecter automatiquement un terrain de manière atomique (UC-S3)
+UC-C6.13 Générer l'identifiant unique (UC-S11)
+UC-C6.14 Statut → Confirmée automatiquement
+UC-C6.15 Déclencher UC-E1 (email de confirmation)
+UC-C6.16 Afficher le reçu final (terrain affecté, code unique, créneau)
+UC-C6.17 Permettre l'enregistrement du reçu
+Remarques
+UC-C13 s'ouvre en modale pour ne pas perdre les données saisies
+Impression du reçu non prévue en V1
+
+UC-C7 — Consulter ses réservations
+Objectif
+Voir et suivre ses réservations.
+Acteurs
+Client
+Sous-use cases
+UC-C7.1 Consulter les réservations à venir
+UC-C7.2 Consulter l'historique
+UC-C7.3 Consulter le détail d'une réservation
+UC-C7.4 Voir le terrain affecté
+UC-C7.5 Voir le statut
+UC-C7.6 Afficher et enregistrer le reçu (absorbe l'ancien UC-C10)
+Remarques
+Statuts : En attente / Confirmée / Annulée / Consommée / Absence
+
+UC-C8 — Modifier / Remplacer une réservation
+Objectif
+Permettre au client de remplacer une réservation future par un autre créneau ou catégorie.
+Acteurs
+Client, Système, Système email
+Sous-use cases
+UC-C8.1 Sélectionner la réservation à modifier
+UC-C8.2 Vérifier que la réservation est future et modifiable (UC-S9)
+UC-C8.3 Rediriger vers la recherche de disponibilités avec catégorie pré-remplie
+UC-C8.4 Sélectionner un nouveau créneau
+UC-C8.5 Afficher un récapitulatif de la modification
+UC-C8.6 Confirmer la modification
+UC-C8.7 Annuler l'ancienne réservation (statut → Annulée, créneau libéré)
+UC-C8.8 Affecter automatiquement un terrain pour la nouvelle réservation (UC-S3)
+UC-C8.9 Créer la nouvelle réservation avec statut Confirmée
+UC-C8.10 Déclencher UC-E3 (email de modification)
+UC-C8.11 Afficher la confirmation de modification
+Remarques
+L'annulation de l'ancienne réservation se fait APRÈS confirmation du nouveau créneau
+Si le client abandonne sans confirmer, l'ancienne réservation reste intacte
+La modification ne compte pas comme une absence dans le compteur
+
+UC-C9 — Annuler une réservation
+Objectif
+Annuler une réservation future.
+Acteurs
+Client, Système, Système email
+Sous-use cases
+UC-C9.1 Sélectionner la réservation à annuler
+UC-C9.2 Vérifier que la réservation est future et non consommée/absence
+UC-C9.3 Confirmer l'annulation
+UC-C9.4 Mettre à jour le statut en Annulée
+UC-C9.5 Libérer le créneau et le terrain
+UC-C9.6 Déclencher UC-E2
+UC-C9.7 Afficher la confirmation d'annulation
+Remarques
+Pas de restriction temporelle
+Réservation passée (consommée ou absence) → non annulable
+
+UC-C11 — Gérer son compte
+Objectif
+Gérer ses informations personnelles.
+Acteurs
+Client, Système
+Sous-use cases
+UC-C11.1 Consulter son profil
+UC-C11.2 Modifier le nom complet
+UC-C11.3 Modifier le numéro de téléphone
+UC-C11.4 Modifier l'email
+UC-C11.5 Modifier la date de naissance
+UC-C11.6 Modifier le genre
+UC-C11.7 Changer le mot de passe
+UC-C11.8 Vérifier l'unicité email / téléphone (UC-S1)
+UC-C11.9 Enregistrer les changements
+
+UC-C12 — Se déconnecter
+Objectif
+Mettre fin à la session de manière sécurisée.
+Acteurs
+Client, Système
+Sous-use cases
+UC-C12.1 Cliquer sur 'Se déconnecter'
+UC-C12.2 Invalider la session côté serveur
+UC-C12.3 Effacer les données de session côté client
+UC-C12.4 Rediriger vers la page d'accueil
+Remarques
+Accessible depuis n'importe quelle page
+Expiration automatique → redirection silencieuse
+
+UC-C13 — Consulter les conditions générales
+Objectif
+Point d'entrée unique vers le document des conditions d'usage.
+Acteurs
+Client
+Sous-use cases
+UC-C13.1 Accéder depuis le menu ou pied de page
+UC-C13.2 Accéder depuis 'en savoir plus' pendant la réservation (UC-C6.10)
+UC-C13.3 Accéder depuis la page d'accueil
+UC-C13.4 Afficher le document complet
+UC-C13.5 Permettre l'enregistrement du document
+Remarques
+Affiché en modale depuis le flux de réservation
+Le contenu est géré par l'admin
+
+
+
+
+
